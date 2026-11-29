@@ -209,11 +209,11 @@ table.grid td.left { text-align: left; white-space: normal; }
 .help .toc div.l2 { padding-left: 18px; font-size: 14px; color: #333; }
 .help .toc div:active { background: var(--btn-press); }
 .help .body { flex: 1 1 auto; overflow-y: auto; line-height: 1.55; padding-right: 6px; }
-.help .body .h1 { font-size: 20px; font-weight: 700; color: #1b5e20; margin: 18px 0 8px; }
-.help .body .h2 { font-size: 17px; font-weight: 700; margin: 12px 0 4px; }
-.help .body .para { margin: 6px 0; }
-.help .body .bullet, .help .body .num, .help .body .table { margin: 2px 0 2px 14px; }
-.help .body .bullet2 { margin: 2px 0 2px 34px; }
+.help .body .hb-h1 { font-size: 20px; font-weight: 700; color: #1b5e20; margin: 18px 0 8px; }
+.help .body .hb-h2 { font-size: 17px; font-weight: 700; margin: 12px 0 4px; }
+.help .body .hb-para { margin: 6px 0; }
+.help .body .hb-bullet, .help .body .hb-num, .help .body .hb-table { margin: 2px 0 2px 14px; }
+.help .body .hb-bullet2 { margin: 2px 0 2px 34px; }
 .help .body code { background: #e8eef5; padding: 0 3px; border-radius: 3px; font-family: inherit; }
 .help .body mark { background: #ffe082; }
 @media (max-width: 760px) { .help { flex-direction: column; } .help .toc { flex: 0 0 140px; border-right: none; border-bottom: 1px solid var(--edge); } }
