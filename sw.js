@@ -1,10 +1,10 @@
 // Service worker: keeps every file of the app so it opens offline. build.mjs fills in the version and the files.
 // FILES: [[path, hash of the content], ...]. An update copies the files whose hash is unchanged from the older
 // cache and downloads only the others (the Python runtime, about 13 MB, rarely changes).
-const VERSION = "c344604b967b";
+const VERSION = "e9b9f8f7868f";
 const PREFIX = "bridge-debrief-";
 const CACHE = PREFIX + VERSION;
-const FILES = [["./","db028bf430e75e41"],["app.js","d48b50180133029d"],["dds.wasm","a5002862dadd4104"],["docs/convention_card.ko.pdf","d047c049f61384c6"],["docs/convention_card.pdf","ab82ae7ae44887a4"],["engine.zip","06167fe82140bba6"],["icons/apple-touch-icon.png","e339f556385b27eb"],["icons/favicon-32.png","523e36b29b54a0b4"],["icons/icon-180.png","af88a755e4b1aace"],["icons/icon-192.png","e63e7c66e69f4e40"],["icons/icon-512.png","5f1fc3fa1bde339c"],["icons/maskable-192.png","36497ea57debfa19"],["icons/maskable-512.png","d9b41dd62f19be5b"],["index.html","db028bf430e75e41"],["manifest.webmanifest","248bad42658a9dc8"],["pyodide/pyodide-lock.json","5dc2fc119108bc14"],["pyodide/pyodide.asm.mjs","22514b8be6980e28"],["pyodide/pyodide.asm.wasm","e14d49ceca9b4a0e"],["pyodide/pyodide.mjs","1bb8cc14f9405aaa"],["pyodide/python_stdlib.zip","2bd3394a145bfbbe"],["styles.css","31010bbb3ae3a114"],["worker.js","50768f21475dc795"]];
+const FILES = [["./","db028bf430e75e41"],["app.js","8a73f8a2a07ddbb0"],["dds.wasm","a5002862dadd4104"],["dds_worker.js","8ada87e9c2330a4e"],["docs/convention_card.ko.pdf","0fecc2ed81f3d961"],["docs/convention_card.pdf","0e51681488a17ea4"],["engine.zip","542421995cd7b84a"],["icons/apple-touch-icon.png","e339f556385b27eb"],["icons/favicon-32.png","523e36b29b54a0b4"],["icons/icon-180.png","af88a755e4b1aace"],["icons/icon-192.png","e63e7c66e69f4e40"],["icons/icon-512.png","5f1fc3fa1bde339c"],["icons/maskable-192.png","36497ea57debfa19"],["icons/maskable-512.png","d9b41dd62f19be5b"],["index.html","db028bf430e75e41"],["manifest.webmanifest","248bad42658a9dc8"],["pyodide/pyodide-lock.json","5dc2fc119108bc14"],["pyodide/pyodide.asm.mjs","22514b8be6980e28"],["pyodide/pyodide.asm.wasm","e14d49ceca9b4a0e"],["pyodide/pyodide.mjs","1bb8cc14f9405aaa"],["pyodide/python_stdlib.zip","2bd3394a145bfbbe"],["styles.css","31010bbb3ae3a114"],["worker.js","f9a6ee7b8cd7815b"]];
 const META = "__files__";      // cache entry with {path: hash} of that cache
 
 // Downloads a file and checks that its content has the hash of this build. A server or CDN can still hand out
@@ -58,17 +58,29 @@ self.addEventListener("message", (event) => {
   if (event.data === "skipWaiting") self.skipWaiting();
 });
 
+// The robots solve double dummy layouts on several cores (src/ddspool.ts). That needs shared memory, which
+// browsers allow only on a cross-origin isolated page. GitHub Pages cannot send the headers for that, so the
+// service worker adds them to every file it serves. The app loads nothing from other sites.
+function isolated(res) {
+  if (!res || res.type === "opaque" || res.type === "opaqueredirect" || res.status === 0) return res;
+  const headers = new Headers(res.headers);
+  headers.set("Cross-Origin-Opener-Policy", "same-origin");
+  headers.set("Cross-Origin-Embedder-Policy", "require-corp");
+  headers.set("Cross-Origin-Resource-Policy", "same-origin");
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req, { ignoreSearch: true });
-    if (hit) return hit;
+    if (hit) return isolated(hit);
     if (req.mode === "navigate") {
       const page = await cache.match("./");
-      if (page) return page;
+      if (page) return isolated(page);
     }
-    return fetch(req);
+    return isolated(await fetch(req));
   })());
 });
