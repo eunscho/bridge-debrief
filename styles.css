@@ -203,6 +203,17 @@ table.grid td.left { text-align: left; white-space: normal; }
 .form .field { display: flex; flex-direction: column; gap: 3px; }
 .form select, .form input[type="number"] { min-height: 36px; border: 1px solid var(--btn-edge); border-radius: 6px; padding: 4px 6px; background: #fff; max-width: 100%; }
 @media (max-width: 760px) { .form { grid-template-columns: 1fr; } }
+.stabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; border-bottom: 1px solid var(--edge); white-space: normal; }
+.stab { border: 1px solid var(--edge); border-bottom: none; border-radius: 8px 8px 0 0; background: #eef1f5; padding: 8px 12px; font-size: 14px; cursor: pointer; }
+.stab.on { background: #fff; font-weight: 700; margin-bottom: -1px; border-bottom: 1px solid #fff; }
+.cpanel { display: flex; flex-direction: column; gap: 10px; white-space: normal; }
+.cpanel > p { margin: 0; }
+.cpanel fieldset { border: 1px solid var(--edge); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cpanel legend { font-weight: 700; padding: 0 4px; }
+.citem { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.citem .ct { font-weight: 600; }
+.citem select { width: 100%; min-width: 0; min-height: 36px; border: 1px solid var(--btn-edge); border-radius: 6px; padding: 4px 6px; background: #fff; max-width: 100%; }
+.citem select.changed { border-color: #ef6c00; background: #fff8e1; }
 .help { display: flex; gap: 10px; height: 100%; white-space: normal; }
 .help .toc { flex: 0 0 240px; overflow-y: auto; border-right: 1px solid var(--edge); padding-right: 6px; }
 .help .toc div { padding: 6px 4px; cursor: pointer; border-radius: 4px; }
@@ -270,6 +281,7 @@ table.grid td.left { text-align: left; white-space: normal; }
 .vnav { display: flex; gap: 6px; flex-wrap: wrap; }
 .vnav .btn { min-width: 58px; min-height: 48px; font-size: 22px; }
 .vnav .btn.txt { font-size: 17px; }
+.vnav .trick-sel { min-height: 48px; font-size: 17px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line, #c9d0da); background: #fff; }
 @media (orientation: portrait), (max-width: 860px) {
   .vgrid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: auto; overflow-y: auto; }
   .vcell { min-height: auto; }
