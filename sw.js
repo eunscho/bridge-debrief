@@ -1,10 +1,10 @@
 // Service worker: keeps every file of the app so it opens offline. build.mjs fills in the version and the files.
 // FILES: [[path, hash of the content], ...]. An update copies the files whose hash is unchanged from the older
 // cache and downloads only the others (the Python runtime, about 13 MB, rarely changes).
-const VERSION = "cef9408d44e5";
+const VERSION = "ef777838d859";
 const PREFIX = "bridge-debrief-";
 const CACHE = PREFIX + VERSION;
-const FILES = [["./","db028bf430e75e41"],["app.js","591b0848c22340a6"],["dds.wasm","a5002862dadd4104"],["dds_worker.js","8ada87e9c2330a4e"],["docs/convention_card.ko.pdf","e14b96e9be813127"],["docs/convention_card.pdf","76130886ed21ea35"],["engine.zip","68ba1449dd225148"],["icons/apple-touch-icon.png","e339f556385b27eb"],["icons/favicon-32.png","523e36b29b54a0b4"],["icons/icon-180.png","af88a755e4b1aace"],["icons/icon-192.png","e63e7c66e69f4e40"],["icons/icon-512.png","5f1fc3fa1bde339c"],["icons/maskable-192.png","36497ea57debfa19"],["icons/maskable-512.png","d9b41dd62f19be5b"],["index.html","db028bf430e75e41"],["manifest.webmanifest","248bad42658a9dc8"],["pyodide/pyodide-lock.json","5dc2fc119108bc14"],["pyodide/pyodide.asm.mjs","22514b8be6980e28"],["pyodide/pyodide.asm.wasm","e14d49ceca9b4a0e"],["pyodide/pyodide.mjs","1bb8cc14f9405aaa"],["pyodide/python_stdlib.zip","2bd3394a145bfbbe"],["styles.css","31010bbb3ae3a114"],["worker.js","f9a6ee7b8cd7815b"]];
+const FILES = [["./","db028bf430e75e41"],["app.js","e44ed38fc537a296"],["dds.wasm","a5002862dadd4104"],["dds_worker.js","8ada87e9c2330a4e"],["docs/convention_card.ko.pdf","461fe5aeeeb8950f"],["docs/convention_card.pdf","d81f74b5c3b379f8"],["engine.zip","1d83b0f0c539f6f1"],["icons/apple-touch-icon.png","e339f556385b27eb"],["icons/favicon-32.png","523e36b29b54a0b4"],["icons/icon-180.png","af88a755e4b1aace"],["icons/icon-192.png","e63e7c66e69f4e40"],["icons/icon-512.png","5f1fc3fa1bde339c"],["icons/maskable-192.png","36497ea57debfa19"],["icons/maskable-512.png","d9b41dd62f19be5b"],["index.html","db028bf430e75e41"],["manifest.webmanifest","248bad42658a9dc8"],["pyodide/pyodide-lock.json","5dc2fc119108bc14"],["pyodide/pyodide.asm.mjs","22514b8be6980e28"],["pyodide/pyodide.asm.wasm","e14d49ceca9b4a0e"],["pyodide/pyodide.mjs","1bb8cc14f9405aaa"],["pyodide/python_stdlib.zip","2bd3394a145bfbbe"],["styles.css","31010bbb3ae3a114"],["worker.js","f9a6ee7b8cd7815b"]];
 const META = "__files__";      // cache entry with {path: hash} of that cache
 
 // Downloads a file and checks that its content has the hash of this build. A server or CDN can still hand out
@@ -72,12 +72,17 @@ function isolated(res) {
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  // sw.js itself always comes from the server (opening it in the browser shows the file and its VERSION)
+  if (url.pathname.endsWith("/sw.js")) return;
+  // the app page stands in only for page addresses (…/, …/index.html, …/?board=…), not for a file such as app.js
+  const isPage = url.pathname.endsWith("/") || url.pathname.endsWith(".html");
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req, { ignoreSearch: true });
     if (hit) return isolated(hit);
-    if (req.mode === "navigate") {
+    if (req.mode === "navigate" && isPage) {
       const page = await cache.match("./");
       if (page) return isolated(page);
     }
