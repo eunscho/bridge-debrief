@@ -1,6 +1,6 @@
 # Bridge Debrief (초안)
 
-브리지 복기 프로그램입니다. 이전 이름은 "브리지 트레이너"였습니다.
+브리지 복기 프로그램입니다.
 
 제작: 조은성 (Eunseong Cho) | 문의: bene(at)kw.ac.kr
 
@@ -170,7 +170,6 @@ BBO 화면처럼 테이블에는 보이는 핸드만 크게 그립니다.
 
 ### 기록
 - 저장 위치: `내 사용자 폴더/BridgeDebrief/` (Windows 예: `C:\Users\이름\BridgeDebrief\`). 설정에서 바꿀 수 있습니다.
-  - 이전 이름(브리지 트레이너)으로 쓰던 `BridgeTrainer` 폴더가 있으면, 처음 실행할 때 기록과 설정을 새 폴더로 복사합니다. 이전 폴더는 지우지 않습니다.
   - `history.jsonl`: 보드별 딜, 옥션과 콜 설명, 플레이 순서, 결과, 리뷰
   - `boards.pbn`: 기록에 남아 있는 모든 보드의 PBN (Bridge Composer, BBO 핸드뷰어 등에서 열 수 있음)
   - `deleted.jsonl`: 기록에서 삭제한 보드 (딜, 옥션, 플레이, 결과. 리뷰는 빼고 보관)

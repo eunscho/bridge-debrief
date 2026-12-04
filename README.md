@@ -1,6 +1,6 @@
 # Bridge Debrief (draft)
 
-A bridge play-and-review program. It was formerly called "Bridge Trainer".
+A bridge play-and-review program.
 
 Created by Eunseong Cho (조은성) | Contact: bene(at)kw.ac.kr
 
@@ -169,7 +169,6 @@ The bidding comparison shows those of your calls that differ from the system's s
 
 ### History
 - Location: `your user folder/BridgeDebrief/` (on Windows, for example, `C:\Users\name\BridgeDebrief\`). You can change it in Settings.
-  - If a `BridgeTrainer` folder from the earlier name (Bridge Trainer) exists, the first run copies the records and settings to the new folder. The old folder is not deleted.
   - `history.jsonl`: for each board, the deal, the auction with call explanations, the order of play, the result, and the review
   - `boards.pbn`: the PBN of every board still in the history (can be opened in Bridge Composer, the BBO Hand Viewer, and others)
   - `deleted.jsonl`: boards deleted from the history (deal, auction, play, and result; the review is not kept)
