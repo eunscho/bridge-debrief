@@ -260,6 +260,7 @@ table.grid td.left { text-align: left; white-space: normal; }
 .hand .rk.gone .t { color: var(--played) !important; }
 .hand .rk.click { cursor: pointer; }
 .hand .rk.mine .t { outline: 3px solid #d49b00; border-radius: 3px; }
+.hand .rk.next .t { outline: 3px solid #f2c200; border-radius: 3px; }
 .hand .badge { color: #fff; font-family: var(--font); font-weight: 700; border-radius: 3px; text-align: center; padding: 0 0.3em; margin-top: 1px; white-space: nowrap; }
 .badge.best { background: var(--sc-best); }
 .badge.worse { background: var(--sc-worse); }
