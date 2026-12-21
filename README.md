@@ -836,6 +836,8 @@ Puppet Stayman after a 1NT overcall too (`pup_ovc`; user suggestion, board 299):
 
 - **After 1♥, a 3-card limit raise bids 3♥ at once even with 4+ spades** (`lr3_dir`; board 759, user suggestion): on 852 deals (158 changed) −0.068 ±0.099 IMP a board; bidding 1♠ first, as now, was slightly better. The code is kept, but it is not used.
 
+- **With combined game values, double instead of bidding one level higher when that bid is below game** (`xsac_game`; board 818, user suggestion: after 1♣-1♦-(2NT)-P-(3♥), North ♠K82 ♥K ♦QJT7 ♣KT432 doubles instead of bidding 4♣): on 1,430 deals with our minor fit against their major (61 changed) it scored −0.058 ±0.044 IMP a board; bidding one level higher with 4♣, as now, was better. The code is kept, but it is not used.
+
 ### Inferring the meaning of calls
 The meaning of every call is summarized as an HCP range and suit length ranges, which are collected by simulating the hands for which the engine would make that call in the same situation. The robot uses this information when it interprets its partner's calls and when it estimates the hidden hands in the card play. So when you change a system rule, the interpretation follows automatically.
 
