@@ -670,6 +670,10 @@ How they were tested: deals were generated where the hand in question occurs, an
 
 - **Opener's 18-19 balanced 3NT rule in competition is not used after a fit and is judged by HCP** (`opnt_fix` = 1; bug fix, board 923, user's point: after 1♠-2♠ and the opponents' competition, South with 16 HCP bid 3NT despite an 8-card spade fit; it read 18 fit points as HCP): rare, no deal changed in 2,351.
 
+- **After 1♠-1NT-2♥, 2 spades and 11+ points invite with 2NT instead of a 2♠ preference** (`pref_inv11` = 1; a game-missing pattern found in a survey of 1,000 deals with 26 combined HCP: stopping in 1♠-1NT-2♥-2♠): in the survey, North-South missed game on 8.9% of deals, and 3.8% were our partscores where game made double dummy. On 763 deals of this type (377 changed): +0.332 ±0.155 IMP a board.
+
+- **After a weak inverted raise (1m-3m), 3NT with 18+ HCP and stoppers in the other three suits** (`inv3_3n` = 1; a game-missing pattern in the 26-HCP survey: a 19 HCP opener passed 1♣-3♣ or 1♦-3♦): on 828 deals (35 changed): +0.063 ±0.051 IMP a board.
+
 ### Tested and not adopted (bidding)
 - **Treat partner's raise as trump agreement** (`pt_raise`; board 738, user's point: after 2♣-2♦-2♠-3♠, South with 24 HCP bid 4♠): when partner raises a suit our side bid naturally, treat it as the agreed trump even if the shown lengths total less than 8, so key cards can be asked at once. On 333 deals with a strong opener and support (11 changed): -0.181 ±0.118 IMP a board; the current method was better.
 - **A 2NT invitation with 11 HCP after the opener's 1NT rebid** (`rb1n_inv`; board 705, user question: after 1♦-1♠-1NT, North ♠AJ63 ♥J6 ♦KT87 ♣Q52 with 11 HCP passed): when the combined maximum reaches game, invite with 2NT on 11+ HCP (2: 10+). On 1NT-rebid deals, 1 did -0.015 ±0.031 on 1,852 deals and 2 -0.060 ±0.071 IMP on 392; the current method (pass) was slightly better.
@@ -868,6 +872,8 @@ Puppet Stayman after a 1NT overcall too (`pup_ovc`; user suggestion, board 299):
 
 - **An advancer with 15+ HCP and no other suitable call cue bids their suit** (`adv_cue_str`; board 925, user suggestion: after 1♦-(1♠)-P, South ♠K ♥AKQ4 ♦9763 ♣AJ73 (17 HCP) passed): on 843 deals (15 changed) it scored −0.038 ±0.027 IMP a board; the current way was better. The code is kept, but it is not used.
 
+- **Balancing takeout double after a weak two raised to 3 (12+ or 13+ HCP)** (`bal3_x`; a game-missing pattern in the 26-HCP survey: passing out 2♠-P-3♠): 12+ changed 4 of 306 deals and scored −0.042 ±0.032 IMP a board; 13+ changed none of 317. The code is kept, but it is not used.
+
 ### Inferring the meaning of calls
 The meaning of every call is summarized as an HCP range and suit length ranges, which are collected by simulating the hands for which the engine would make that call in the same situation. The robot uses this information when it interprets its partner's calls and when it estimates the hidden hands in the card play. So when you change a system rule, the interpretation follows automatically.
 
@@ -891,7 +897,7 @@ You can change the number of samples in Settings. More samples play stronger but
 
 ## Settings
 
-The settings window has five tabs. "Environment and play" holds the items in the table below, and the other four tabs (Openings, Responses and rebids, Competition, Slam and judgment) hold the bidding rules. The bidding tabs hold the conventions and the choices that differ from common practice or are debatable (55 items). The other rules adopted by simulation are fine judgments that match common practice; they are described under "Bidding preferences" and always use their defaults (249 items, `CONV_HIDDEN` in `engine/conv_settings.py`). Each choice says what is bid with it, so when you turn a default off you can see what is used instead. The default chosen by simulation is marked "(default)", and the note under an item gives the simulation numbers (IMP totals, in the order nobody vulnerable / both vulnerable / only our side vulnerable / only the opponents vulnerable). In the web app a choice that differs from the default is shown in orange. Every robot bids with these settings, and your own calls are read with them. "Reset bidding settings" returns all bidding tabs to the defaults. "Reset environment and play settings" returns the "Environment and play" tab to the defaults; the language and the records folder stay as they are.
+The settings window has five tabs. "Environment and play" holds the items in the table below, and the other four tabs (Openings, Responses and rebids, Competition, Slam and judgment) hold the bidding rules. The bidding tabs hold the conventions and the choices that differ from common practice or are debatable (55 items). The other rules adopted by simulation are fine judgments that match common practice; they are described under "Bidding preferences" and always use their defaults (251 items, `CONV_HIDDEN` in `engine/conv_settings.py`). Each choice says what is bid with it, so when you turn a default off you can see what is used instead. The default chosen by simulation is marked "(default)", and the note under an item gives the simulation numbers (IMP totals, in the order nobody vulnerable / both vulnerable / only our side vulnerable / only the opponents vulnerable). In the web app a choice that differs from the default is shown in orange. Every robot bids with these settings, and your own calls are read with them. "Reset bidding settings" returns all bidding tabs to the defaults. "Reset environment and play settings" returns the "Environment and play" tab to the defaults; the language and the records folder stay as they are.
 
 | Item | Default |
 |---|---|
