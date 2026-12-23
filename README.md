@@ -121,6 +121,7 @@ You can play the boards of a PBN file instead of random deals. Teaching files, f
 - `Last trick` shows the previous trick again.
 - `Take back`: if you clicked the wrong card, this returns the card you played last, and any cards the robots played after it, so it is your turn again. It works as long as the board is not finished or claimed, and you can press it repeatedly to go back further. The review judges only the cards that stay in the final play.
 - `Claim`: enter the number of the remaining tricks that our side will take. The claim is accepted only if the number is guaranteed against best defense (double dummy).
+- Robot claims: at the start of a trick on a robot's lead, when the robots' side is sure to take all the remaining tricks (against best defense, double dummy), the robot claims. Their hands are shown and you are asked to accept or reject. If you accept, the robots take all the remaining tricks; if you reject, play continues with their hands shown (they do not claim again on that board). With one trick left there is no claim.
 
 ### Review
 When a board ends, the review is computed automatically and the `Review` tab opens.
@@ -228,7 +229,7 @@ Words used in the review, the history and the call descriptions.
 **Play and history**
 - **Take back**: takes back my last call or card and the robots' calls or cards after it.
 - **Hint / Card hint**: shows the call the system would choose, or the card a robot would play, in the same position.
-- **Claim**: states how many of the remaining tricks our side takes. It is accepted only when the opponents' best defense (double dummy) cannot stop it.
+- **Claim**: states how many of the remaining tricks our side takes. It is accepted only when the opponents' best defense (double dummy) cannot stop it. When the robots' side is sure to take all the remaining tricks, a robot claims too, and you can accept or reject.
 - **Signals (attitude, count)**: a defender's following card shows whether he likes the suit (attitude) or holds an even or odd number of cards in it (count). UDCA swaps the meanings of low and high cards.
 - **Automatic deletion**: the setting that deletes boards without a mistake from the history when the review finishes. Lucky cards are not counted.
 - **PBN**: the standard file format for bridge deals.
