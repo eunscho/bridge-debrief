@@ -172,6 +172,9 @@ button, select, input { font-family: inherit; font-size: inherit; color: var(--i
 
 /* ---------------------------------------------------------------- dialogs */
 .overlay { position: fixed; inset: 0; background: rgba(20, 28, 38, 0.45); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 12px; }
+/* 로봇 클레임처럼 테이블의 카드를 봐야 하는 창: 어둡게 덮지 않고 오른쪽 위(비딩 패널 쪽)에 띄운다 */
+.overlay.side { background: transparent; align-items: flex-start; justify-content: flex-end; padding: 72px 16px 12px; pointer-events: none; }
+.overlay.side .dialog { pointer-events: auto; max-width: 380px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
 .dialog {
   background: #fff; border-radius: 14px; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3); max-width: min(980px, 100%); max-height: 100%;
   display: flex; flex-direction: column; min-width: min(380px, 100%);
