@@ -1090,7 +1090,7 @@ It uses the Monte Carlo double-dummy method of the GIB family.
 2. For each sample, the double-dummy solver (Bo Haglund's DDS) calculates the tricks for each card (multithreaded).
 3. It picks the card by the chance of making the contract (or defeating it, for the defense) first, with the average tricks as a secondary criterion (IMP scoring).
 
-You can change the number of samples in Settings. More samples play stronger but slower.
+You can change the number of samples in Settings. More samples play stronger but slower. Both defaults are 50 (user decision). For card choice, 50 samples against 24 lost 0.13 fewer tricks per deal on the declaring side and 0.15 fewer on defense in the decisions (86 deals, scored by double dummy on the actual deal), and on 51 deals played to the end +0.43 ±0.31 IMPs per deal for the declaring side and +0.10 ±0.15 for the defense. 100 samples were about the same as 50. The opening lead is chosen together with the rule bonus, so the number of samples matters little: 80 and 160 against 40 gave +0.014 IMPs per deal, 20 gave -0.055 (146 deals).
 
 **Defensive signals** (Settings: "Robots' defensive signals (attitude, count)"): the robot defenders signal with the first card they play when following to a suit, if several cards are equal by double dummy. When partner led the suit, the signal is attitude (yes = a Q or higher honor in that suit); when the declarer's side led it, the signal is count (yes = an even number of cards). Standard: a high card (7-10) = yes, a low card (2-4) = no. UDCA (upside-down count and attitude): a low card = yes, a high card = no. A defender who has no card in the needed range plays a 5, a 6 or an honor (J or higher), which carry no signal, rather than a card that would say the opposite. Off (default): the robots play the lowest of equal cards. The signals help you read the robot partner's cards when you defend. The robots do not use the partner's signals when they sample the hidden hands (see below).
 
@@ -1113,8 +1113,8 @@ The settings window has five tabs. "Environment and play" holds the items in the
 | Item | Default |
 |---|---|
 | Language | English (Korean is selectable; applies after a restart) |
-| Samples for robot card choice | 20 (10-100, in steps of 5) |
-| Samples for the opening lead | 35 (10-150, in steps of 5) |
+| Samples for robot card choice | 50 (10-100, in steps of 5) |
+| Samples for the opening lead | 50 (10-150, in steps of 5) |
 | Review precision | Standard (30 single-dummy samples, and the thresholds change with it; Precise is 150) |
 | Give me the hand with the most HCP (South) | On |
 | Play the hand myself even when partner is declarer | On |
